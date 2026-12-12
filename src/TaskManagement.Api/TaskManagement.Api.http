@@ -1,1 +1,43 @@
-@TaskManagement.Api_HostAddress = http://localhost:5020
+@baseUrl = http://localhost:5020
+
+GET {{baseUrl}}/api/tasks
+
+###
+GET {{baseUrl}}/api/tasks/3
+
+###
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Backend Development",
+  "description": "Develop the backend functionality for the application.",
+  "dueDate": "2026-12-11T00:00:00",
+  "projectId": 1
+}
+
+###
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn DI lifetime",
+  "projectId": 1,
+  "priority": "High"
+}
+
+###
+PUT {{baseUrl}}/api/tasks/10
+Content-Type: application/json
+
+{
+    "title": "Backend Development Updated 1",
+    "description": "Develop the backend functionality for the application.",
+    "status": 2,
+    "priority": 1,
+    "dueDate": "2026-12-11T00:00:00",
+    "assigneeId": 1
+}
+
+###
+DELETE {{baseUrl}}/api/tasks/3

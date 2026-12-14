@@ -3,6 +3,7 @@ using TaskManagement.Api.Models.DTOs;
 using TaskManagement.Api.Models.Entities;
 
 namespace TaskManagement.Api.Services;
+
 public class InMemoryTaskItemService : ITaskItemService
 {
     // In-memory storage for entities TaskItem
@@ -92,8 +93,8 @@ public class InMemoryTaskItemService : ITaskItemService
         {
             existingTaskItem.Title = request.Title;
             existingTaskItem.Description = request.Description;
-            existingTaskItem.Status = request.Status;
-            existingTaskItem.Priority = request.Priority;
+            existingTaskItem.Status = request.Status!.Value;
+            existingTaskItem.Priority = request.Priority!.Value;
             existingTaskItem.DueDate = request.DueDate;
             existingTaskItem.AssigneeId = request.AssigneeId;
 

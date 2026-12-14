@@ -1,11 +1,15 @@
 @baseUrl = http://localhost:5020
 
+### Get all tasks
 GET {{baseUrl}}/api/tasks
 
-###
+### Get task by id
 GET {{baseUrl}}/api/tasks/3
 
-###
+### Get task by id that does not exist
+GET {{baseUrl}}/api/tasks/99
+
+### Post create task successfully without priority and assigneeId
 POST {{baseUrl}}/api/tasks
 Content-Type: application/json
 
@@ -16,7 +20,7 @@ Content-Type: application/json
   "projectId": 1
 }
 
-###
+### Post create task with priority = 2
 POST {{baseUrl}}/api/tasks
 Content-Type: application/json
 
@@ -26,8 +30,35 @@ Content-Type: application/json
   "priority": "High"
 }
 
-###
-PUT {{baseUrl}}/api/tasks/10
+### Post create task not successfully with empty title
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### Post create task not successfully with projectId = 0
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Test Create Task with projectId = 0 ",
+  "projectId": 0
+}
+
+### Post create task not successfully with priority = 99
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Test Create Task with Priority = 99 ",
+  "projectId": 1,
+  "priority": 99
+}
+
+### Put update task successfully
+PUT {{baseUrl}}/api/tasks/4
 Content-Type: application/json
 
 {
@@ -39,5 +70,42 @@ Content-Type: application/json
     "assigneeId": 1
 }
 
-###
+### Put update task with id that does not exist
+PUT {{baseUrl}}/api/tasks/99
+Content-Type: application/json
+
+{
+    "title": "Backend Development Updated 1",
+    "description": "Develop the backend functionality for the application.",
+    "status": 2,
+    "priority": 1,
+    "dueDate": "2026-12-11T00:00:00",
+    "assigneeId": 1
+}
+
+### Put update task not successfully with status and priority that not send in request body
+PUT {{baseUrl}}/api/tasks/4
+Content-Type: application/json
+
+{
+    "title": "Test Update Task without Status and Priority"
+}
+
+### Put update task not successfully with status not valid
+PUT {{baseUrl}}/api/tasks/4
+Content-Type: application/json
+
+{
+    "title": "OK test Update Task successfully ",
+    "status":99,
+    "priority": 1
+}
+
+### Delete task successfully
 DELETE {{baseUrl}}/api/tasks/3
+
+### Delete task with id task that has just been deleted
+DELETE {{baseUrl}}/api/tasks/3
+
+### Get task that has just been deleted
+GET {{baseUrl}}/api/tasks/3

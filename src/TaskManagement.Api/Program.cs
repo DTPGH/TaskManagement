@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using TaskManagement.Api.Data;
 using TaskManagement.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +17,18 @@ builder.Services.AddControllers()
     });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// Read the connection string from configuration (user-secrets in Development).
+// Fail fast at startup if it is missing, instead of failing on the first request.
+var connectionString = builder.Configuration.GetConnectionString("WrongName")
+    ?? throw new InvalidOperationException(
+        "Connection string 'DefaultConnection' is not configured. " +
+        "Set it with: dotnet user-secrets set \"ConnectionStrings:DefaultConnection\" \"<value>\"");
+
+// Register AppDbContext with SQL Server. AddDbContext uses the Scoped lifetime:
+// one DbContext instance per HTTP request.
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 

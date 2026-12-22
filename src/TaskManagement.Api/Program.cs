@@ -20,7 +20,7 @@ builder.Services.AddOpenApi();
 
 // Read the connection string from configuration (user-secrets in Development).
 // Fail fast at startup if it is missing, instead of failing on the first request.
-var connectionString = builder.Configuration.GetConnectionString("WrongName")
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException(
         "Connection string 'DefaultConnection' is not configured. " +
         "Set it with: dotnet user-secrets set \"ConnectionStrings:DefaultConnection\" \"<value>\"");

@@ -7,7 +7,7 @@ using TaskManagement.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddSingleton<ITaskItemService, InMemoryTaskItemService>();
+builder.Services.AddScoped<ITaskItemService, EfTaskItemService>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
